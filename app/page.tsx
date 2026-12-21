@@ -1,14 +1,11 @@
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { IgnitionAudioProvider } from "@/components/providers/IgnitionAudioProvider";
 import { Header } from "@/components/layout/Header";
+import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroShowcase } from "@/components/hero/HeroShowcase";
-import { UspMarquee } from "@/components/sections/UspMarquee";
-import { AnatomySection } from "@/components/sections/AnatomySection";
-import { SixThingsSection } from "@/components/sections/SixThingsSection";
-import { SoundLabSection } from "@/components/sections/SoundLabSection";
-import { TouringSection } from "@/components/sections/TouringSection";
-import { DealerAndInstaSection } from "@/components/sections/DealerAndInstaSection";
+import { InterceptorCatalogSection } from "@/components/sections/InterceptorCatalogSection";
+import { WhySsMotocorpSection } from "@/components/sections/WhySsMotocorpSection";
 
 export default function Home() {
   return (
@@ -18,18 +15,15 @@ export default function Home() {
           <Header />
           <main className="flex-1">
             <HeroShowcase />
-            <UspMarquee />
+            <AnnouncementBar />
             <div id="shop">
-              <AnatomySection />
-              <SixThingsSection />
-              <SoundLabSection />
-              <TouringSection />
+              <InterceptorCatalogSection />
             </div>
-            <div id="contact">
-              <DealerAndInstaSection />
-            </div>
+            <WhySsMotocorpSection />
           </main>
-          <Footer />
+          <div id="contact">
+            <Footer />
+          </div>
         </div>
       </IgnitionAudioProvider>
     </ToastProvider>

@@ -19,7 +19,6 @@ import {
   Globe,
   Mail,
   MessageCircle,
-  Sparkles,
 } from "kubai-icons-react/line";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
@@ -39,10 +38,8 @@ export function useToast() {
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [contextNote, setContextNote] = useState<string | null>(null);
 
-  const showToast = useCallback((note?: string) => {
-    setContextNote(note ?? null);
+  const showToast = useCallback(() => {
     setIsOpen(true);
   }, []);
 
@@ -67,16 +64,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 <div className="relative z-10 flex flex-col gap-5">
                   {/* Top Bar: Webnoia Official SVG + Close */}
                   <div className="flex items-center justify-between gap-4 border-b border-emerald-400/20 pb-4">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="https://webnoia.com/logos/webnoia.svg"
                         alt="Webnoia"
                         className="h-7 w-auto object-contain"
                       />
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
-                        <Sparkles className="h-3 w-3" trigger="none" />
-                        Concept Demo
+                      <span className="font-display text-base font-bold tracking-wider text-[#f4f4ef]">
+                        WEBNOIA
                       </span>
                     </div>
 
@@ -89,22 +85,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     </Button>
                   </div>
 
-                  {/* Concept Copy */}
+                  {/* Sales Copy */}
                   <div className="font-sans">
                     <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#f4f4ef]">
-                      Want This Website For Your Brand
+                      Want a website like this for your brand?
                     </h2>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#a3a3a8]">
-                      This high impact concept redesign for SS Motocorp was crafted by{" "}
+                      We put this concept together at{" "}
                       <span className="font-semibold text-emerald-300">Webnoia</span>{" "}
-                      (Mumbai &amp; Navi Mumbai), a modern web design and software
-                      agency building fast, conversion focused digital flagships.
+                      to show how SS Motocorp can stand out online. Like the feel of
+                      it? Reach out directly and let&apos;s build something great for
+                      your business.
                     </p>
-                    {contextNote && (
-                      <p className="mt-2 rounded-[4px] border border-emerald-400/20 bg-emerald-950/30 px-3 py-1.5 font-mono-tabular text-[11px] text-emerald-200">
-                        {contextNote}
-                      </p>
-                    )}
                   </div>
 
                   {/* Direct Contact Channels */}
@@ -113,7 +105,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       href="https://wa.me/919975558544?text=Hi%20Webnoia%2C%20I%20saw%20the%20SS%20Motocorp%20concept%20design%20and%20want%20to%20build%20a%20website."
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between rounded-[8px] border border-emerald-400/25 bg-black/40 px-4 py-3 transition-colors hover:border-emerald-400 hover:bg-emerald-950/40"
+                      className="group flex items-center justify-between rounded-xl border border-emerald-400/25 bg-black/40 px-4 py-3 transition-colors hover:border-emerald-400 hover:bg-emerald-950/40"
                     >
                       <div className="flex items-center gap-3">
                         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
@@ -121,7 +113,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                         </span>
                         <div>
                           <span className="block font-mono-tabular text-[10px] uppercase tracking-[0.14em] text-emerald-300">
-                            WhatsApp Direct
+                            WhatsApp
                           </span>
                           <span className="text-sm font-semibold text-[#f4f4ef]">
                             +91 9975558544
@@ -133,7 +125,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
                     <a
                       href="mailto:webnoiaofficial@gmail.com?subject=Website%20Concept%20Inquiry%20(SS%20Motocorp)"
-                      className="group flex items-center justify-between rounded-[8px] border border-white/12 bg-black/35 px-4 py-3 transition-colors hover:border-emerald-400 hover:bg-emerald-950/30"
+                      className="group flex items-center justify-between rounded-xl border border-white/12 bg-black/35 px-4 py-3 transition-colors hover:border-emerald-400 hover:bg-emerald-950/30"
                     >
                       <div className="flex items-center gap-3">
                         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-emerald-300">
@@ -155,7 +147,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       href="https://webnoia.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between rounded-[8px] border border-white/12 bg-black/35 px-4 py-3 transition-colors hover:border-emerald-400 hover:bg-emerald-950/30"
+                      className="group flex items-center justify-between rounded-xl border border-white/12 bg-black/35 px-4 py-3 transition-colors hover:border-emerald-400 hover:bg-emerald-950/30"
                     >
                       <div className="flex items-center gap-3">
                         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-emerald-300">
@@ -163,10 +155,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                         </span>
                         <div>
                           <span className="block font-mono-tabular text-[10px] uppercase tracking-[0.14em] text-[#a3a3a8]">
-                            Agency Portfolio
+                            Website
                           </span>
                           <span className="text-sm font-semibold text-[#f4f4ef]">
-                            https://webnoia.com/
+                            webnoia.com
                           </span>
                         </div>
                       </div>

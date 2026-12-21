@@ -72,7 +72,7 @@ export function AnatomySection() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <SectionHeading
-          index="01"
+          index="02"
           eyebrow="Signature Teardown"
           title="Anatomy of a Full System"
           subtitle="Built to outlast the motorcycle. Inspect the four mechanical details inside every SS Motocorp exhaust."
@@ -81,7 +81,7 @@ export function AnatomySection() {
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Sticky Stage (60%) */}
           <div className="lg:col-span-7 lg:sticky lg:top-24">
-            <div className="relative overflow-hidden rounded-[6px] border border-white/[0.09] bg-[#121214] p-6 sm:p-10">
+            <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#121214] p-6 sm:p-10">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(91,75,255,0.12),transparent_65%)]"
@@ -142,7 +142,7 @@ export function AnatomySection() {
                   }}
                   onClick={() => setActiveIdx(idx)}
                   className={cn(
-                    "rounded-[6px] border p-6 transition-all duration-300 cursor-pointer",
+                    "rounded-2xl border p-6 transition-all duration-300 cursor-pointer",
                     active
                       ? "border-[#e5f200] bg-[#1a1a1d]"
                       : "border-white/[0.08] bg-[#121214]/70 hover:border-white/25"

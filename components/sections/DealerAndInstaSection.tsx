@@ -33,9 +33,9 @@ const GALLERY_FRAMES = [
     label: "Black Finish Cans",
   },
   {
-    src: "/images/exhaustOnly/fatcans-2x2.avif",
-    alt: "Brushed 304 stainless megaphone detail",
-    label: "304 SS Craft",
+    src: "/images/generated/bike-superbike-cutout.png",
+    alt: "Superbike performance exhaust fitment",
+    label: "Superbike Build",
   },
 ];
 
@@ -47,7 +47,7 @@ export function DealerAndInstaSection() {
       {/* Pan-India Dealer Band */}
       <section className="border-b border-white/[0.08] bg-[#0a0a0b] py-20 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-          <div className="relative overflow-hidden rounded-[6px] border border-[#e5f200]/30 bg-gradient-to-br from-[#1a1a1d] via-[#121214] to-[#0a0a0b] p-8 sm:p-12 lg:p-16">
+          <div className="relative overflow-hidden rounded-2xl border border-[#e5f200]/30 bg-gradient-to-br from-[#1a1a1d] via-[#121214] to-[#0a0a0b] p-8 sm:p-12 lg:p-16">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
                 <span className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#e5f200]">
@@ -83,7 +83,7 @@ export function DealerAndInstaSection() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              index="05"
+              index="06"
               eyebrow="Community"
               title="From The Vakola Pit"
               subtitle="Follow @ssmotocorp for fresh builds, exhaust sound checks, and new fitments."
@@ -92,7 +92,7 @@ export function DealerAndInstaSection() {
               href="https://www.instagram.com/ssmotocorp/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 self-start rounded-[4px] border border-white/15 px-4 py-2.5 font-mono-tabular text-xs font-semibold uppercase tracking-[0.12em] text-[#e5f200] transition-colors hover:border-[#e5f200] hover:bg-[#e5f200] hover:text-[#0a0a0b]"
+              className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-5 py-2.5 font-mono-tabular text-xs font-semibold uppercase tracking-[0.12em] text-[#e5f200] transition-colors hover:border-[#e5f200] hover:bg-[#e5f200] hover:text-[#0a0a0b]"
             >
               <span>@ssmotocorp</span>
               <ArrowUpRight className="h-4 w-4" trigger="none" />
@@ -106,7 +106,7 @@ export function DealerAndInstaSection() {
                 href="https://www.instagram.com/ssmotocorp/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative aspect-[4/5] overflow-hidden rounded-[6px] border border-white/[0.09] bg-[#0a0a0b]"
+                className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0a0a0b]"
               >
                 <Image
                   src={frame.src}

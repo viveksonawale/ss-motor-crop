@@ -17,7 +17,7 @@ export function TouringSection() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            index="04"
+            index="05"
             eyebrow="Touring & Protection"
             title="2025 KTM Adventure 390 Hardware"
             subtitle="Beyond exhausts, SS Motocorp builds heavy duty protection and luggage mounting hardware for long distance trail riders."
@@ -27,7 +27,7 @@ export function TouringSection() {
             onClick={() =>
               showToast("Full KTM Adventure catalog lives on ssmotocorp.com")
             }
-            className="inline-flex items-center gap-2 self-start rounded-[4px] border border-white/15 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f4ef] transition-colors hover:border-[#e5f200] hover:text-[#e5f200] cursor-pointer"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#f4f4ef] transition-colors hover:border-[#e5f200] hover:text-[#e5f200] cursor-pointer"
           >
             <span>View All Touring Parts</span>
             <ArrowUpRight className="h-4 w-4" trigger="none" />
@@ -41,7 +41,7 @@ export function TouringSection() {
               onClick={() =>
                 showToast(`${item.name} is a demo card. Full store lives on ssmotocorp.com`)
               }
-              className="group flex flex-col justify-between rounded-[6px] border border-white/[0.09] bg-[#0a0a0b] p-6 sm:p-7 transition-colors duration-200 hover:border-[#e5f200] cursor-pointer"
+              className="group flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#0a0a0b] p-6 sm:p-7 transition-colors duration-200 hover:border-[#e5f200] cursor-pointer"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -50,7 +50,7 @@ export function TouringSection() {
                     {item.material}
                   </span>
                   {item.badge && (
-                    <span className="rounded-[2px] bg-[#e5f200] px-2 py-0.5 font-mono-tabular text-[10px] font-bold uppercase tracking-[0.12em] text-[#0a0a0b]">
+                    <span className="rounded-full bg-[#e5f200] px-3 py-0.5 font-mono-tabular text-[10px] font-bold uppercase tracking-[0.12em] text-[#0a0a0b]">
                       {item.badge}
                     </span>
                   )}

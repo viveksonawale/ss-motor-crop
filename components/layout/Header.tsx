@@ -12,13 +12,16 @@ import {
   ArrowUpRight,
   CircleX,
   Menu,
+  Search,
   ShoppingBag,
+  User,
 } from "kubai-icons-react/line";
 import { useToast } from "@/components/ui/ToastProvider";
 
 const NAV_LINKS = [
   { label: "Home", href: "#showcase" },
   { label: "Shop", href: "#shop" },
+  { label: "Why Us", href: "#why-ss-motocorp" },
   { label: "Contact Us", href: "#contact" },
 ];
 
@@ -26,7 +29,7 @@ function BrandLogo() {
   return (
     <a
       href="#showcase"
-      className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-[#e5f200]"
+      className="inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-[#e5f200]"
       aria-label="SS Motocorp Home"
     >
       <Image
@@ -35,7 +38,7 @@ function BrandLogo() {
         width={254}
         height={67}
         priority
-        className="h-7 w-auto object-contain sm:h-8"
+        className="h-10 w-auto object-contain sm:h-12"
       />
     </a>
   );
@@ -46,15 +49,15 @@ export function Header() {
   const { showToast } = useToast();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#0a0a0b]/65 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 sm:h-20 max-w-[1440px] items-center justify-between px-5 sm:px-10 lg:px-16">
-        {/* Left: Brand Logo */}
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 sm:px-8">
+      <div className="pointer-events-auto mx-auto flex h-18 sm:h-20 max-w-[1400px] items-center justify-between rounded-full border border-white/[0.14] bg-[#0a0a0b]/80 px-5 sm:px-9 shadow-[0_18px_48px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+        {/* Left: Larger Brand Logo */}
         <BrandLogo />
 
-        {/* Center: Clean Minimal Links (Home, Shop, Contact Us) */}
+        {/* Center: Middle Options */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-10"
+          className="hidden lg:flex items-center gap-10"
         >
           {NAV_LINKS.map((item, idx) => (
             <a
@@ -62,8 +65,8 @@ export function Header() {
               href={item.href}
               className={
                 idx === 0
-                  ? "text-sm font-semibold tracking-wide text-[#f4f4ef] transition-colors hover:text-[#e5f200]"
-                  : "text-sm font-medium tracking-wide text-[#a3a3a8] transition-colors hover:text-[#f4f4ef]"
+                  ? "relative py-1 text-base font-semibold tracking-wide text-[#f4f4ef] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:bg-[#e5f200]"
+                  : "py-1 text-base font-medium tracking-wide text-[#a3a3a8] transition-colors hover:text-[#f4f4ef]"
               }
             >
               {item.label}
@@ -71,31 +74,45 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Right: Visual Bag Indicator + Contact CTA Pill */}
+        {/* Right: Search + Shopping Cart + Login Button */}
         <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-[#a3a3a8] select-none"
+          <Button
+            onPress={() =>
+              showToast("Full store search lives on ssmotocorp.com. Concept by Webnoia.")
+            }
+            aria-label="Search store"
+            className="hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#f4f4ef]/80 transition-colors hover:border-[#e5f200] hover:text-[#e5f200] cursor-pointer"
           >
-            <ShoppingBag className="h-4 w-4 text-[#e5f200]" trigger="none" />
-          </span>
+            <Search className="h-5 w-5" trigger="none" />
+          </Button>
 
           <Button
             onPress={() =>
-              showToast("Contact Webnoia to build a flagship experience like this.")
+              showToast("Cart & zero cost EMI checkout live on ssmotocorp.com. Concept by Webnoia.")
             }
-            className="hidden md:inline-flex h-10 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-xs font-semibold tracking-wide text-[#f4f4ef] transition-colors hover:border-[#e5f200] hover:text-[#e5f200] cursor-pointer"
+            aria-label="Shopping cart"
+            className="hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#f4f4ef]/80 transition-colors hover:border-[#e5f200] hover:text-[#e5f200] cursor-pointer"
           >
-            Contact Us
+            <ShoppingBag className="h-5 w-5 text-[#e5f200]" trigger="none" />
+          </Button>
+
+          <Button
+            onPress={() =>
+              showToast("Customer login & full store live on ssmotocorp.com. Concept by Webnoia.")
+            }
+            className="hidden md:inline-flex h-11 items-center gap-2 rounded-full bg-[#e5f200] px-6 text-sm font-bold uppercase tracking-[0.08em] text-[#0a0a0b] shadow-[0_0_24px_rgba(229,242,0,0.22)] transition-all hover:bg-[#f1ff4d] hover:scale-[1.02] cursor-pointer"
+          >
+            <User className="h-4 w-4" trigger="none" />
+            <span>Login</span>
           </Button>
 
           {/* Mobile Menu Trigger */}
           <Button
             onPress={() => setMenuOpen(true)}
             aria-label="Open navigation menu"
-            className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#f4f4ef] cursor-pointer"
+            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#f4f4ef] cursor-pointer"
           >
-            <Menu className="h-4 w-4" trigger="none" />
+            <Menu className="h-5 w-5" trigger="none" />
           </Button>
         </div>
       </div>
@@ -116,7 +133,7 @@ export function Header() {
                   <Button
                     onPress={close}
                     aria-label="Close navigation menu"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#f4f4ef] cursor-pointer"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#f4f4ef] cursor-pointer"
                   >
                     <CircleX className="h-5 w-5" trigger="none" />
                   </Button>
@@ -134,13 +151,23 @@ export function Header() {
                         <span className="font-mono-tabular text-xs text-[#e5f200]">
                           0{idx + 1}
                         </span>
-                        <span className="font-display text-4xl font-black uppercase tracking-tight text-[#f4f4ef] transition-colors group-hover:text-[#e5f200]">
+                        <span className="font-display text-3xl font-black uppercase tracking-tight text-[#f4f4ef] transition-colors group-hover:text-[#e5f200]">
                           {item.label}
                         </span>
                       </div>
                       <ArrowUpRight className="h-5 w-5 text-[#a3a3a8] group-hover:text-[#e5f200]" trigger="none" />
                     </a>
                   ))}
+                  <Button
+                    onPress={() => {
+                      close();
+                      showToast("Customer login & full store live on ssmotocorp.com. Concept by Webnoia.");
+                    }}
+                    className="mt-4 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#e5f200] px-6 text-sm font-bold uppercase tracking-[0.08em] text-[#0a0a0b] cursor-pointer"
+                  >
+                    <User className="h-4 w-4" trigger="none" />
+                    <span>Login</span>
+                  </Button>
                 </nav>
 
                 <div className="border-t border-white/[0.08] pt-5 text-xs text-[#a3a3a8]">

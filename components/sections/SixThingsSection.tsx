@@ -37,7 +37,7 @@ export function SixThingsSection() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Engineering Standards"
           title="Six Things That Stand Apart"
           subtitle="No filler marketing claims. Every bullet reflects real construction and ownership guarantees published by SS Motocorp."
@@ -47,7 +47,7 @@ export function SixThingsSection() {
           {SIX_STANDOUT_THINGS.map((item) => (
             <article
               key={item.id}
-              className="group relative overflow-hidden rounded-[6px] border border-white/[0.09] bg-[#0a0a0b] p-6 sm:p-8 transition-colors duration-200 hover:border-[#e5f200]"
+              className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0a0a0b] p-6 sm:p-8 transition-colors duration-200 hover:border-[#e5f200]"
             >
               {/* Ghost Numeral Watermark */}
               <span
@@ -58,7 +58,7 @@ export function SixThingsSection() {
               </span>
 
               <div className="relative z-10 flex items-center justify-between">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/12 bg-[#121214] text-[#e5f200]">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-[#121214] text-[#e5f200]">
                   <CardIcon id={item.id} />
                 </div>
                 <span className="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[#a3a3a8]">

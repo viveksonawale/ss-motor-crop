@@ -27,7 +27,7 @@ export function SoundLabSection() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <SectionHeading
-          index="03"
+          index="04"
           eyebrow="Acoustic Lab"
           title="Distinctive Sound Note"
           subtitle="Real 48 kHz studio recording of the Continental GT 650 twin exhaust. Jump directly to the starter crank, warm idle, or throttle blips."
@@ -35,7 +35,7 @@ export function SoundLabSection() {
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left Visual Build Card */}
-          <div className="relative overflow-hidden rounded-[6px] border border-white/[0.09] bg-[#121214] lg:col-span-5">
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#121214] lg:col-span-5">
             <div className="relative aspect-[4/3] w-full">
               <Image
                 src="/images/exhaustOnly/20261108_071652.avif"
@@ -75,13 +75,13 @@ export function SoundLabSection() {
           </div>
 
           {/* Right Live Spectrum & Chapters */}
-          <div className="flex flex-col justify-between gap-6 rounded-[6px] border border-white/[0.09] bg-[#121214] p-6 sm:p-8 lg:col-span-7">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-white/[0.09] bg-[#121214] p-6 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <button
                 type="button"
                 onClick={toggleIgnition}
                 className={cn(
-                  "inline-flex items-center gap-3 rounded-[4px] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] transition-all cursor-pointer",
+                  "inline-flex items-center gap-3 rounded-full px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] transition-all cursor-pointer",
                   isPlaying
                     ? "bg-[#e5f200] text-[#0a0a0b]"
                     : "border border-[#e5f200]/60 bg-[#e5f200]/10 text-[#e5f200] hover:bg-[#e5f200] hover:text-[#0a0a0b]"
@@ -101,7 +101,7 @@ export function SoundLabSection() {
             {/* Live 24-Bar FFT Spectrum */}
             <div
               aria-label="Live audio spectrum analyzer"
-              className="flex h-36 sm:h-44 items-end gap-1.5 sm:gap-2 rounded-[4px] border border-white/[0.07] bg-[#0a0a0b] p-4"
+              className="flex h-36 sm:h-44 items-end gap-1.5 sm:gap-2 rounded-xl border border-white/[0.07] bg-[#0a0a0b] p-4"
             >
               {bins.map((val, i) => {
                 const idleResting = 0.08 + ((i * 7) % 5) * 0.03;
@@ -152,7 +152,7 @@ export function SoundLabSection() {
                       type="button"
                       onClick={() => seekAndPlay(chap.timeSec)}
                       className={cn(
-                        "flex flex-col items-start rounded-[4px] border p-3 text-left transition-colors cursor-pointer",
+                        "flex flex-col items-start rounded-xl border p-3 text-left transition-colors cursor-pointer",
                         active
                           ? "border-[#e5f200] bg-[#e5f200]/12 text-[#f4f4ef]"
                           : "border-white/10 bg-[#0a0a0b] text-[#a3a3a8] hover:border-white/30 hover:text-[#f4f4ef]"

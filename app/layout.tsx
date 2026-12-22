@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Montserrat } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LenisProvider } from "@/components/providers/LenisProvider";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -27,9 +28,52 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SS Motocorp | Performance Exhaust Systems & Touring Hardware",
+  metadataBase: new URL("https://ssmotocorp.com"),
+  title: "SS Motocorp Performance Exhaust Systems & Touring Gear",
   description:
-    "SS Motocorp designs and manufactures premium high performance motorcycle exhaust systems, silencers and touring accessories in India.",
+    "SS Motocorp designs and manufactures premium high performance motorcycle exhaust systems, titanium silencers, and touring accessories in Mumbai, India.",
+  keywords: [
+    "SS Motocorp",
+    "motorcycle exhaust India",
+    "Royal Enfield Interceptor 650 exhaust",
+    "Continental GT 650 titanium exhaust",
+    "KTM Adventure 390 accessories",
+    "304 stainless steel exhaust",
+    "performance silencers Mumbai",
+  ],
+  authors: [{ name: "SS Motocorp" }],
+  creator: "SS Motocorp",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "SS Motocorp Performance Exhaust Systems & Touring Gear",
+    description:
+      "Handcrafted titanium and 304 stainless steel motorcycle exhausts and adventure touring hardware built by bikers, for bikers in India.",
+    url: "https://ssmotocorp.com",
+    siteName: "SS Motocorp",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/images/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "SS Motocorp Built To Be Heard Titanium Exhaust Showcase",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SS Motocorp Performance Exhaust Systems & Touring Gear",
+    description:
+      "Handcrafted titanium and 304 stainless steel motorcycle exhausts and adventure touring hardware built in Mumbai, India.",
+    images: ["/images/og-preview.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -41,10 +85,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-[#0a0a0b] text-[#f4f4ef] selection:bg-[#e5f200] selection:text-[#0a0a0b]">
         <ThemeProvider>
-          <LenisProvider>
-            <div className="grain-overlay" aria-hidden="true" />
-            {children}
-          </LenisProvider>
+          <MotionProvider>
+            <LenisProvider>
+              <div className="grain-overlay" aria-hidden="true" />
+              {children}
+            </LenisProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

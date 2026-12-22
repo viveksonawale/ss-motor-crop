@@ -10,6 +10,7 @@ export interface GlowCardProps {
   size?: "sm" | "md" | "lg";
   width?: string | number;
   height?: string | number;
+  radius?: number;
   customSize?: boolean;
 }
 
@@ -35,6 +36,7 @@ export function GlowCard({
   size = "md",
   width,
   height,
+  radius = 16,
   customSize = false,
 }: GlowCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -64,10 +66,10 @@ export function GlowCard({
   const inlineStyles: CSSProperties & Record<string, string | number> = {
     "--base": base,
     "--spread": spread,
-    "--radius": "16",
-    "--border": "2",
-    "--backdrop": "rgba(10, 14, 12, 0.9)",
-    "--backup-border": "rgba(46, 229, 157, 0.25)",
+    "--radius": String(radius),
+    "--border": "1.5",
+    "--backdrop": "rgba(14, 18, 16, 0.94)",
+    "--backup-border": "rgba(34, 229, 139, 0.16)",
     "--size": "240",
     "--outer": "1",
     "--border-size": "calc(var(--border, 2) * 1px)",
@@ -107,7 +109,7 @@ export function GlowCard({
       className={cn(
         !customSize && sizeMap[size],
         !customSize && "aspect-[3/4]",
-        "relative rounded-2xl p-6 sm:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.85)] backdrop-blur-xl",
+        "relative rounded-2xl p-6 sm:p-8 shadow-[var(--shadow-jade)] backdrop-blur-xl",
         className
       )}
     >

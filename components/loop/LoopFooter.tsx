@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, MessageCircle } from "kubai-icons-react/line";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { useToast } from "@/components/ui/ToastProvider";
 
 const QUICK_LINKS = [
@@ -12,13 +14,14 @@ const QUICK_LINKS = [
   { label: "Become a Dealer", note: "Pan India Partner Network" },
 ] as const;
 
-export function Footer() {
+export function LoopFooter() {
   const { showToast } = useToast();
 
   return (
-    <footer className="overflow-hidden border-t border-white/[0.08] bg-[#0a0a0b] pt-14 text-sm text-[#a3a3a8]">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+    <footer className="overflow-hidden bg-[#0e0e11] pt-14 sm:pt-16 text-sm text-[#a3a3a8]">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-16">
+        <BlurFade inView delay={0.04} duration={0.45} direction="up">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left: SS Motocorp Logo, Address, Email & Quick Links */}
           <div className="flex flex-col items-start gap-5 lg:col-span-6">
             <Image
@@ -29,7 +32,7 @@ export function Footer() {
               className="h-9 w-auto object-contain"
             />
 
-            <div className="flex flex-col gap-2 text-sm text-[#f4f4ef]/85">
+            <div className="flex flex-col gap-2 text-sm text-[#f4f4ef]/88">
               <p className="inline-flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-[#e5f200]" trigger="none" />
                 <span>Vakola, Mumbai, Maharashtra, India</span>
@@ -43,13 +46,13 @@ export function Footer() {
               </a>
             </div>
 
-            <nav aria-label="Footer quick links" className="flex flex-wrap gap-2.5 pt-1">
+            <nav aria-label="Footer quick links" className="flex flex-wrap gap-2 pt-1">
               {QUICK_LINKS.map((item) =>
                 "href" in item ? (
                   <a
                     key={item.label}
                     href={item.href}
-                    className="rounded-full border border-white/12 bg-[#121214] px-4 py-1.5 text-xs font-medium text-[#f4f4ef]/85 transition-colors hover:border-[#e5f200] hover:text-[#e5f200]"
+                    className="whitespace-nowrap rounded-full bg-[#1a1a1d] px-4 py-1.5 text-xs font-medium text-[#f4f4ef]/88 transition-colors hover:bg-[#232327] hover:text-[#e5f200]"
                   >
                     {item.label}
                   </a>
@@ -58,7 +61,7 @@ export function Footer() {
                     key={item.label}
                     type="button"
                     onClick={() => showToast(`${item.label}. ${item.note}`)}
-                    className="rounded-full border border-white/12 bg-[#121214] px-4 py-1.5 text-xs font-medium text-[#f4f4ef]/85 transition-colors hover:border-[#e5f200] hover:text-[#e5f200] cursor-pointer"
+                    className="shrink-0 whitespace-nowrap rounded-full bg-[#1a1a1d] px-4 py-1.5 text-xs font-medium text-[#f4f4ef]/88 transition-colors hover:bg-[#232327] hover:text-[#e5f200] cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -67,26 +70,33 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Right: Made by Webnoia Card with Big Logo */}
+          {/* Right: Made by Webnoia Card with subtle Jade BorderBeam */}
           <div className="lg:col-span-6 lg:flex lg:justify-end">
-            <div className="w-full max-w-md rounded-2xl border border-emerald-400/25 bg-[#121214] p-6 sm:p-7">
+            <div className="relative w-full max-w-md overflow-hidden rounded-2xl bg-[#121214] p-5 sm:p-7 shadow-[var(--shadow-jade)] ring-1 ring-emerald-400/20">
+              <BorderBeam
+                size={130}
+                duration={9}
+                borderWidth={1.25}
+                colorFrom="#34d399"
+                colorTo="#10b981"
+              />
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
                 Made By
               </span>
 
-              <div className="mt-3 flex items-center justify-between gap-4">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                 <a
                   href="https://webnoia.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Visit Webnoia"
-                  className="inline-flex items-center gap-3"
+                  className="inline-flex items-center gap-2.5 sm:gap-3"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="https://webnoia.com/logos/webnoia.svg"
                     alt="Webnoia"
-                    className="h-10 sm:h-12 w-auto object-contain"
+                    className="h-9 sm:h-12 w-auto object-contain"
                   />
                   <span className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#f4f4ef]">
                     Webnoia
@@ -98,39 +108,40 @@ export function Footer() {
                   onClick={() =>
                     showToast("Want a flagship website like this? Contact Webnoia.")
                   }
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#e5f200] px-4 text-xs font-bold uppercase tracking-wide text-[#0a0a0b] transition-colors hover:bg-[#f1ff4d] cursor-pointer"
+                  className="btn-primary-volt h-10 px-4 text-xs uppercase tracking-wide"
                 >
                   <span>Hire Us</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" trigger="none" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" trigger="none" />
                 </button>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-white/[0.08] pt-4 text-xs text-[#a3a3a8]">
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs text-[#a3a3a8]">
                 <a
                   href="https://wa.me/919975558544"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[#f4f4ef]/85 transition-colors hover:text-emerald-300"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-emerald-400" trigger="none" />
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-emerald-400" trigger="none" />
                   <span>+91 9975558544</span>
                 </a>
                 <a
                   href="mailto:webnoiaofficial@gmail.com"
-                  className="inline-flex items-center gap-1.5 text-[#f4f4ef]/85 transition-colors hover:text-emerald-300"
+                  className="inline-flex items-center gap-1.5 break-all sm:break-normal text-[#f4f4ef]/85 transition-colors hover:text-emerald-300"
                 >
-                  <Mail className="h-3.5 w-3.5 text-emerald-400" trigger="none" />
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-emerald-400" trigger="none" />
                   <span>webnoiaofficial@gmail.com</span>
                 </a>
               </div>
             </div>
           </div>
         </div>
+        </BlurFade>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/[0.08] pt-5 pb-6 text-xs text-[#a3a3a8] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 sm:mt-12 flex flex-col gap-2 pt-2 pb-6 sm:pb-8 text-xs text-[#a3a3a8] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Built by bikers, for bikers. *Terms apply to warranty and power gain claims.
+            Built by bikers, for bikers. *Terms apply to warranty, weight, and power claims.
           </p>
           <p className="font-mono-tabular">
             © 2026 SS Motocorp
@@ -139,8 +150,8 @@ export function Footer() {
       </div>
 
       {/* Full-Width Single-Line Cropped Wordmark (70% visible, clipped at bottom edge) */}
-      <div className="w-full overflow-hidden pt-2">
-        <p className="font-display select-none whitespace-nowrap text-center text-[13.2vw] font-black uppercase leading-[0.82] tracking-[-0.03em] text-[#f4f4ef] translate-y-[26%]">
+      <div className="w-full overflow-hidden pb-0 pt-1 sm:pt-2">
+        <p className="font-display select-none whitespace-nowrap text-center text-[13vw] font-black uppercase leading-[0.82] tracking-[-0.03em] text-[#f4f4ef] translate-y-[30%]">
           SS <span className="text-[#e5f200]">MOTOCORP</span>
         </p>
       </div>

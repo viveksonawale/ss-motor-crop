@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
 @plugin "tailwindcss-react-aria-components";
 @plugin "tailwindcss-animate";
 
@@ -21,12 +20,14 @@
   --volt-dim: #b5bf00;
   --on-volt: #0a0a0b;
 
-  --heat-a: #5b4bff;
-  --heat-b: #c9a227;
-
-  --radius-sm: 2px;
-  --radius-md: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
+
+  --shadow-obsidian: 0 24px 60px rgba(6, 6, 9, 0.72);
+  --shadow-volt: 0 0 28px rgba(229, 242, 0, 0.24);
+  --shadow-jade: 0 24px 72px rgba(4, 16, 11, 0.78);
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -41,188 +42,306 @@
 @theme inline {
   --color-background: var(--bg-0);
   --color-foreground: var(--text);
+  --color-border: var(--line);
+  --color-ring: var(--volt);
   --color-volt: var(--volt);
   --font-display: var(--font-montserrat);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
   @keyframes marquee {
-  from {
-    transform: translateX(0);
+    from {
+      transform: translateX(0);
     }
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
     }
   }
   @keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
+    from {
+      transform: translateY(0);
     }
-  to {
-    transform: translateY(calc(-100% - var(--gap)));
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%, 35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%, 85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
     }
   }
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-0);
-  color: var(--text);
-}
-
-body {
-  background-color: var(--bg-0);
-  color: var(--text);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  overflow-x: hidden;
-}
-
-.font-display {
-  font-family: var(--font-montserrat), sans-serif;
-}
-
-.font-backdrop {
-  font-family: var(--font-montserrat), sans-serif;
-}
-
-.font-mono-tabular {
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Static subtle garage film grain */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-}
-
-/* Hero bike roll-in choreography */
-@keyframes bikeRollIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(18%, 0, -140px) scale(0.92);
-    filter: blur(5px);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-0);
+    color: var(--text);
+    overflow-x: clip;
   }
-  65% {
-    opacity: 1;
-    filter: blur(0px);
+
+  body {
+    background-color: var(--bg-0);
+    color: var(--text);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    overflow-x: clip;
   }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0px);
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-jetbrains-mono), monospace;
+    font-variant-numeric: tabular-nums slashed-zero;
+    font-feature-settings: "tnum" 1, "zero" 1;
+  }
+
+  blockquote {
+    hanging-punctuation: first last;
+    text-indent: -0.42em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--volt);
+    outline-offset: 2px;
+  }
+
+  svg.kubai-icon {
+    pointer-events: none;
+    outline: none;
   }
 }
 
-@keyframes floorRingExpand {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.55) scaleY(0.7);
+@layer components {
+  /* Tactile beveled primary button inspired by Logiaweb Anti-Slop Setup, tuned to SS Motocorp Volt */
+  .btn-primary-volt {
+    --btn-top: #f1ff4d;
+    --btn-bottom: #d8e500;
+    color: #0a0a0b;
+    background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+    border: 0;
+    border-radius: 999px;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    display: inline-flex;
+    transition: background 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+    box-shadow:
+      inset 0 1px rgba(255, 255, 255, 0.58),
+      0 0 0 1px #a6b000,
+      0 4px 10px -2px rgba(229, 242, 0, 0.42);
   }
-  100% {
-    opacity: 1;
-    transform: scaleX(1) scaleY(1);
+
+  .btn-primary-volt:hover {
+    --btn-top: #f7ff78;
+    --btn-bottom: #e5f200;
+    box-shadow:
+      inset 0 1px rgba(255, 255, 255, 0.7),
+      0 0 0 1px #a6b000,
+      0 6px 14px -2px rgba(229, 242, 0, 0.52);
+  }
+
+  .btn-primary-volt:active {
+    --btn-top: #d8e500;
+    --btn-bottom: #b5bf00;
+    transform: scale(0.985);
+    box-shadow:
+      inset 0 1px 2px rgba(10, 10, 11, 0.28),
+      0 0 0 1px #9da700,
+      0 1px 3px -1px rgba(229, 242, 0, 0.3);
+  }
+
+  .btn-primary-volt:disabled {
+    --btn-top: #e5f200;
+    --btn-bottom: #d8e500;
+    opacity: 0.45;
+    cursor: default;
+    transform: none;
+  }
+
+  .btn-primary-volt:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 2px #0a0a0b,
+      0 0 0 1px #a6b000,
+      0 0 0 3px #0a0a0b,
+      0 0 0 5px #e5f200,
+      0 4px 10px -2px rgba(229, 242, 0, 0.42);
+  }
+
+  /* Static subtle garage film grain */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  /* Hero bike roll-in choreography */
+  @keyframes bikeRollIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(18%, 0, -140px) scale(0.92);
+      filter: blur(5px);
+    }
+    65% {
+      opacity: 1;
+      filter: blur(0px);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0px);
+    }
+  }
+
+  @keyframes floorRingExpand {
+    0% {
+      opacity: 0;
+      transform: scaleX(0.55) scaleY(0.7);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleX(1) scaleY(1);
+    }
+  }
+
+  @keyframes engineIdlePulse {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    25% {
+      transform: translate3d(0.6px, -0.8px, 0);
+    }
+    50% {
+      transform: translate3d(-0.5px, 0.5px, 0);
+    }
+    75% {
+      transform: translate3d(0.4px, 0.6px, 0);
+    }
+  }
+
+  .animate-bike-entrance {
+    animation: bikeRollIn 1.35s var(--ease-out-expo) both;
+  }
+
+  .animate-floor-ring {
+    animation: floorRingExpand 1.1s var(--ease-out-expo) 0.15s both;
+  }
+
+  .animate-engine-idle {
+    animation: engineIdlePulse 0.11s linear infinite;
+  }
+
+  /* Spotlight GlowCard effects (scoped to Webnoia jade modal) */
+  [data-glow]::before,
+  [data-glow]::after {
+    pointer-events: none;
+    content: "";
+    position: absolute;
+    inset: calc(var(--border-size) * -1);
+    border: var(--border-size) solid transparent;
+    border-radius: calc(var(--radius) * 1px);
+    background-attachment: fixed;
+    background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+    mask-clip: padding-box, border-box;
+    mask-composite: intersect;
+  }
+
+  [data-glow]::before {
+    background-image: radial-gradient(
+      calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
+      calc(var(--x, 0) * 1px)
+      calc(var(--y, 0) * 1px),
+      hsl(var(--hue, 156) calc(var(--saturation, 82) * 1%) calc(var(--lightness, 56) * 1%) / var(--border-spot-opacity, 0.9)), transparent 100%
+    );
+    filter: brightness(1.65);
+  }
+
+  [data-glow]::after {
+    background-image: radial-gradient(
+      calc(var(--spotlight-size) * 0.5) calc(var(--spotlight-size) * 0.5) at
+      calc(var(--x, 0) * 1px)
+      calc(var(--y, 0) * 1px),
+      hsl(156 100% 85% / var(--border-light-opacity, 0.55)), transparent 100%
+    );
+  }
+
+  [data-glow] [data-glow] {
+    position: absolute;
+    inset: 0;
+    will-change: filter;
+    opacity: var(--outer, 1);
+    border-radius: calc(var(--radius) * 1px);
+    border-width: calc(var(--border-size) * 18);
+    filter: blur(calc(var(--border-size) * 10));
+    background: none;
+    pointer-events: none;
+    border: none;
+  }
+
+  [data-glow] > [data-glow]::before {
+    inset: -10px;
+    border-width: 10px;
   }
 }
 
-@keyframes engineIdlePulse {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
-  25% {
-    transform: translate3d(0.6px, -0.8px, 0);
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
-  50% {
-    transform: translate3d(-0.5px, 0.5px, 0);
+
+  .font-display {
+    font-family: var(--font-montserrat), sans-serif;
   }
-  75% {
-    transform: translate3d(0.4px, 0.6px, 0);
+
+  .font-backdrop {
+    font-family: var(--font-montserrat), sans-serif;
   }
-}
 
-.animate-bike-entrance {
-  animation: bikeRollIn 1.35s var(--ease-out-expo) both;
-}
+  .font-mono-tabular {
+    font-family: var(--font-jetbrains-mono), monospace;
+    font-variant-numeric: tabular-nums slashed-zero;
+    font-feature-settings: "tnum" 1, "zero" 1;
+  }
 
-.animate-floor-ring {
-  animation: floorRingExpand 1.1s var(--ease-out-expo) 0.15s both;
-}
-
-.animate-engine-idle {
-  animation: engineIdlePulse 0.11s linear infinite;
-}
-
-/* Focus ring rule */
-:focus-visible {
-  outline: 2px solid var(--volt);
-  outline-offset: 2px;
-}
-
-svg.kubai-icon {
-  pointer-events: none;
-  outline: none !important;
-}
-
-/* Spotlight GlowCard effects */
-[data-glow]::before,
-[data-glow]::after {
-  pointer-events: none;
-  content: "";
-  position: absolute;
-  inset: calc(var(--border-size) * -1);
-  border: var(--border-size) solid transparent;
-  border-radius: calc(var(--radius) * 1px);
-  background-attachment: fixed;
-  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
-  background-repeat: no-repeat;
-  background-position: 50% 50%;
-  mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
-  mask-clip: padding-box, border-box;
-  mask-composite: intersect;
-}
-
-[data-glow]::before {
-  background-image: radial-gradient(
-    calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
-    calc(var(--x, 0) * 1px)
-    calc(var(--y, 0) * 1px),
-    hsl(var(--hue, 156) calc(var(--saturation, 82) * 1%) calc(var(--lightness, 56) * 1%) / var(--border-spot-opacity, 0.9)), transparent 100%
-  );
-  filter: brightness(1.65);
-}
-
-[data-glow]::after {
-  background-image: radial-gradient(
-    calc(var(--spotlight-size) * 0.5) calc(var(--spotlight-size) * 0.5) at
-    calc(var(--x, 0) * 1px)
-    calc(var(--y, 0) * 1px),
-    hsl(156 100% 85% / var(--border-light-opacity, 0.55)), transparent 100%
-  );
-}
-
-[data-glow] [data-glow] {
-  position: absolute;
-  inset: 0;
-  will-change: filter;
-  opacity: var(--outer, 1);
-  border-radius: calc(var(--radius) * 1px);
-  border-width: calc(var(--border-size) * 18);
-  filter: blur(calc(var(--border-size) * 10));
-  background: none;
-  pointer-events: none;
-  border: none;
-}
-
-[data-glow] > [data-glow]::before {
-  inset: -10px;
-  border-width: 10px;
+  .hanging-quote {
+    hanging-punctuation: first last;
+    text-indent: -0.42em;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -232,7 +351,12 @@ svg.kubai-icon {
   .animate-bike-entrance,
   .animate-floor-ring,
   .animate-engine-idle,
-  .animate-marquee {
+  .animate-marquee,
+  .animate-marquee-vertical,
+  .animate-shimmer-slide,
+  .animate-spin-around,
+  .animate-in,
+  .animate-out {
     animation: none !important;
     transform: none !important;
     filter: none !important;
